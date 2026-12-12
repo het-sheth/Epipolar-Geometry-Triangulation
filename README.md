@@ -2,7 +2,15 @@
 
 **EE 454 — Computer Vision | Group Project 2**
 
-This project implements a complete stereo-vision pipeline for recovering the 3D geometry of a scene from two calibrated camera views. Given a pair of rectified images and known camera parameters, the system estimates the epipolar geometry between the cameras (encoded as the Fundamental matrix **F**), triangulates 2D point correspondences into 3D world coordinates, and makes quantitative scene measurements such as object heights and plane equations. The pipeline covers two routes to **F**: a closed-form computation from calibration data (via the Essential matrix) and a data-driven normalized eight-point algorithm using manually selected point correspondences.
+Pick a point in one camera view. Where should you look for it in the other? The estimated fundamental matrix predicts a line in the opposite image. Each overlay shows where to look for the matching points.
+
+| Figure 1. Camera 1 | Figure 2. Camera 2 |
+| --- | --- |
+| ![Lines predicted from points in camera 2](figure_1_eightpoint_results.png) | ![Lines predicted from points in camera 1](figure_2_eightpoint_results.png) |
+
+We used [the normalized eight-point algorithm](eightpoint.m) to estimate the matrix from hand-picked matches. [Task 3.7](task3_7.m) uses 39 motion-capture markers to compare that estimate with one derived from camera calibration.
+
+With a matched pair and calibrated cameras, [triangulatePoint.m](triangulatePoint.m) estimates the 3D position from the two viewing rays. We used it to [measure heights and fit planes in the scene](task3_4.m).
 
 ---
 
@@ -64,16 +72,6 @@ When the intrinsic and extrinsic camera parameters are known, F can be derived a
 ---
 
 ## Results
-
-### Eight-Point Algorithm — Epipolar Lines on Both Views
-
-The epipolar lines computed from manually selected correspondences pass accurately through the matching feature points in both images, confirming that the estimated F has low reprojection error.
-
-![Epipolar lines in Image 1](figure_1_eightpoint_results.png)
-*Figure 1: Epipolar lines overlaid on Image 1. Each colored line corresponds to a point selected in Image 2.*
-
-![Epipolar lines in Image 2](figure_2_eightpoint_results.png)
-*Figure 2: Epipolar lines overlaid on Image 2. Each colored line corresponds to a point selected in Image 1.*
 
 ### Task 3.2 — Projected MoCap Points
 
